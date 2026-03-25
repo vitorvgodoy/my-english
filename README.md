@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Datacenters & Nature — English School Presentation
 
-## Getting Started
+A dark, terminal-aesthetic single-page Next.js presentation site.
 
-First, run the development server:
+## Setup
 
+1. Copy all files into your Next.js project root (created with `npx create-next-app@latest`)
+
+2. Install jsPDF for the PDF download feature:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install jspdf
+npm install --save-dev @types/jspdf
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Make sure your `package.json` has these dependencies (they come with create-next-app):
+- next
+- react
+- react-dom
+- tailwindcss
+- typescript
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. Run the dev server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. Open http://localhost:3000
 
-## Learn More
+## File Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  page.tsx          ← Main page (imports all sections)
+  layout.tsx        ← Root layout with fonts
+  globals.css       ← Global styles + animations
+components/
+  Navbar.tsx        ← Fixed navigation bar
+  Hero.tsx          ← Full-screen hero with matrix effect
+  Introduction.tsx  ← Overview & stats
+  WhoBuilds.tsx     ← Who builds datacenters
+  WaterImpact.tsx   ← Water consumption data
+  EnergyImpact.tsx  ← Energy usage data
+  Carousel.tsx      ← Datacenter photo carousel
+  DamageCarousel.tsx← Environmental damage carousel
+  Trends.tsx        ← Future projections
+  DownloadSection.tsx ← PDF & text download buttons
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Features
+- Dark terminal aesthetic with green accent colors
+- Animated hero with scanline + matrix effects
+- Interactive photo carousels (datacenters + environmental damage)
+- Real data visualizations with progress bars and charts
+- PDF download generated client-side with jsPDF
+- Plain text download
+- Responsive layout
+- Smooth scroll navigation
