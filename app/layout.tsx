@@ -1,32 +1,28 @@
 import type { Metadata } from "next";
-import { Space_Mono, Orbitron } from "next/font/google";
+import { Playfair_Display, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-mono",
-});
-
-const orbitron = Orbitron({
+const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "700", "900"],
+  style: ["normal", "italic"],
   variable: "--font-display",
 });
 
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["300", "400", "600"],
+  variable: "--font-body",
+});
+
 export const metadata: Metadata = {
-  title: "Datacenters & Nature — The Hidden Cost",
-  description:
-    "The expansion of datacenters in the world and the impacts in the nature around it",
+  title: "Datacenters & Nature",
+  description: "The expansion of datacenters and their impact on the environment.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceMono.variable} ${orbitron.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${sourceSerif.variable}`}>
       <body>{children}</body>
     </html>
   );

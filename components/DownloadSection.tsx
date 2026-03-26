@@ -108,7 +108,7 @@ Presentation created for English School | 2025
       doc.setFont("helvetica", "bold");
       doc.setFontSize(9);
       doc.setTextColor(0, 255, 136);
-      doc.text("ENGLISH SCHOOL PRESENTATION", margin, y);
+      doc.text("Celebration Language Institute ", margin, y);
       y += 14;
 
       doc.setFontSize(22);
@@ -267,7 +267,7 @@ Presentation created for English School | 2025
       // Footer
       doc.setFontSize(7);
       doc.setTextColor(50, 55, 70);
-      doc.text("English School Presentation  |  Datacenters & Nature Impact  |  2025", margin, 287);
+      doc.text("Celebration Language Institute   |  Datacenters & Nature Impact  |  2025", margin, 287);
 
       doc.save("datacenters-nature-impact.pdf");
     } catch (err) {

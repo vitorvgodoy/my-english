@@ -1,120 +1,63 @@
 "use client";
 import { useState } from "react";
 
-const datacenterImages = [
-  {
-    url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
-    caption: "Server racks in a modern hyperscale datacenter",
-    location: "United States",
-  },
-  {
-    url: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&q=80",
-    caption: "Blue-lit server corridors showing scale of compute infrastructure",
-    location: "Europe",
-  },
-  {
-    url: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=800&q=80",
-    caption: "Network switches and cabling in a datacenter facility",
-    location: "Asia-Pacific",
-  },
-  {
-    url: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=800&q=80",
-    caption: "Aerial view of a large datacenter campus complex",
-    location: "North America",
-  },
-  {
-    url: "https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?w=800&q=80",
-    caption: "Cooling infrastructure: CRAC units keeping servers at temperature",
-    location: "Germany",
-  },
-  {
-    url: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
-    caption: "Circuit boards and computing hardware — the heart of every server",
-    location: "Global",
-  },
+const slides = [
+  // Datacenters
+  { url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=80", caption: "Server racks inside a hyperscale facility", tag: "Infrastructure" },
+  { url: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=900&q=80", caption: "Cooling corridors — the backbone of server uptime", tag: "Cooling" },
+  { url: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80", caption: "Dense network switching equipment", tag: "Network" },
+  { url: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&q=80", caption: "Aerial view of a datacenter campus", tag: "Scale" },
+  // Environmental
+  { url: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=900&q=80", caption: "Land cleared for infrastructure construction", tag: "Land Use" },
+  { url: "https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=900&q=80", caption: "Water-stressed landscape near a tech corridor", tag: "Water" },
+  { url: "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=900&q=80", caption: "Industrial emissions and air quality impact", tag: "Emissions" },
 ];
 
 export default function Carousel() {
-  const [current, setCurrent] = useState(0);
-
-  const prev = () => setCurrent((c) => (c - 1 + datacenterImages.length) % datacenterImages.length);
-  const next = () => setCurrent((c) => (c + 1) % datacenterImages.length);
-
-  const img = datacenterImages[current];
+  const [i, setI] = useState(0);
+  const prev = () => setI(c => (c - 1 + slides.length) % slides.length);
+  const next = () => setI(c => (c + 1) % slides.length);
 
   return (
-    <section id="gallery" className="py-28 px-6 data-bg">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-center gap-4 mb-12">
-          <div className="w-8 h-px bg-[#00ff88]" />
-          <span className="tag text-[#00ff88] bg-[#00ff88]/10 border border-[#00ff88]/20">
-            05 — Datacenter Gallery
-          </span>
-        </div>
+    <section id="gallery" style={{ background: "#ede9e0", padding: "96px 24px" }}>
+      <div style={{ maxWidth: 900, margin: "0 auto" }}>
+        <span style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "#6b6b6b", fontFamily: "var(--font-body)", display: "block", marginBottom: 40 }}>
+          03 — Gallery
+        </span>
 
-        <h2 className="font-display text-3xl md:text-4xl font-black text-white mb-12">
-          Inside the{" "}
-          <span className="text-[#00ff88]">Machine Rooms</span>
-        </h2>
-
-        {/* Main carousel */}
-        <div className="relative">
-          <div className="relative overflow-hidden rounded-sm aspect-video bg-[#111318] border border-[#1e2330]">
-            <img
-              key={current}
-              src={img.url}
-              alt={img.caption}
-              className="w-full h-full object-cover opacity-90 transition-opacity duration-500"
-            />
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c10] via-transparent to-transparent" />
-            <div className="absolute bottom-0 left-0 p-6">
-              <div className="tag bg-[#00ff88]/20 text-[#00ff88] border border-[#00ff88]/30 mb-2">
-                📍 {img.location}
-              </div>
-              <p className="text-sm text-white font-bold max-w-lg">{img.caption}</p>
-            </div>
-            {/* Counter */}
-            <div className="absolute top-4 right-4 card px-3 py-1 text-xs text-slate-400">
-              {current + 1} / {datacenterImages.length}
-            </div>
+        {/* Image */}
+        <div style={{ position: "relative", aspectRatio: "16/9", overflow: "hidden", background: "#c4c4c4" }}>
+          <img
+            key={i}
+            src={slides[i].url}
+            alt={slides[i].caption}
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+          {/* Caption bar */}
+          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "rgba(247,245,240,0.92)", padding: "14px 20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span style={{ fontSize: 13, color: "#1a1a1a", fontFamily: "var(--font-body)" }}>{slides[i].caption}</span>
+            <span style={{ fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "#c8401a", fontFamily: "var(--font-body)" }}>{slides[i].tag}</span>
           </div>
+        </div>
 
-          {/* Controls */}
-          <button
-            onClick={prev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 card flex items-center justify-center hover:border-[#00ff88]/40 hover:text-[#00ff88] transition-all text-slate-400"
-          >
-            ‹
+        {/* Controls */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 20 }}>
+          <button onClick={prev} style={{ background: "none", border: "1px solid #e0ddd6", padding: "8px 20px", cursor: "pointer", fontSize: 13, color: "#3a3a3a", fontFamily: "var(--font-body)" }}>
+            ← Prev
           </button>
-          <button
-            onClick={next}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 card flex items-center justify-center hover:border-[#00ff88]/40 hover:text-[#00ff88] transition-all text-slate-400"
-          >
-            ›
+          <div style={{ display: "flex", gap: 8 }}>
+            {slides.map((_, idx) => (
+              <button key={idx} onClick={() => setI(idx)} style={{ width: idx === i ? 24 : 8, height: 8, borderRadius: 4, background: idx === i ? "#1a1a1a" : "#c4c4c4", border: "none", cursor: "pointer", transition: "all 0.2s", padding: 0 }} />
+            ))}
+          </div>
+          <button onClick={next} style={{ background: "none", border: "1px solid #e0ddd6", padding: "8px 20px", cursor: "pointer", fontSize: 13, color: "#3a3a3a", fontFamily: "var(--font-body)" }}>
+            Next →
           </button>
         </div>
 
-        {/* Thumbnails */}
-        <div className="flex gap-3 mt-4 overflow-x-auto pb-2">
-          {datacenterImages.map((img, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className={`shrink-0 w-24 h-16 overflow-hidden rounded-sm border-2 transition-all ${
-                i === current
-                  ? "border-[#00ff88] opacity-100"
-                  : "border-[#1e2330] opacity-50 hover:opacity-70"
-              }`}
-            >
-              <img
-                src={img.url}
-                alt=""
-                className="w-full h-full object-cover"
-              />
-            </button>
-          ))}
-        </div>
+        <p style={{ fontSize: 11, color: "#c4c4c4", fontFamily: "var(--font-body)", textAlign: "center", marginTop: 12 }}>
+          {i + 1} of {slides.length}
+        </p>
       </div>
     </section>
   );

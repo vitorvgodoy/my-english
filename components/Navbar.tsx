@@ -1,44 +1,42 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
-const sections = [
-  { id: "intro", label: "Overview" },
-  { id: "who-builds", label: "Who Builds" },
-  { id: "water", label: "Water" },
-  { id: "energy", label: "Energy" },
-  { id: "gallery", label: "Gallery" },
-  { id: "trends", label: "Trends" },
-  { id: "download", label: "Download" },
+const links = [
+  { href: "#overview", label: "Overview" },
+  { href: "#impacts",  label: "Impacts"  },
+  { href: "#gallery",  label: "Gallery"  },
+  { href: "#trends",   label: "Trends"   },
+  { href: "#download", label: "Download" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const fn = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", fn);
+    return () => window.removeEventListener("scroll", fn);
   }, []);
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-[#0a0c10]/95 backdrop-blur border-b border-[#1e2330]" : "bg-transparent"
-      }`}
+      style={{
+        position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
+        background: scrolled ? "rgba(247,245,240,0.95)" : "transparent",
+        backdropFilter: scrolled ? "blur(8px)" : "none",
+        borderBottom: scrolled ? "1px solid #e0ddd6" : "1px solid transparent",
+        transition: "all 0.3s ease",
+      }}
     >
-      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-        <span className="font-display text-xs font-bold text-[#00ff88] tracking-[0.2em]">
-          DC_IMPACT
+      <div style={{ maxWidth: 900, margin: "0 auto", padding: "14px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: 15, color: "#1a1a1a", letterSpacing: "0.01em" }}>
+          DC & Nature
         </span>
-        <div className="hidden md:flex items-center gap-6">
-          {sections.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className="text-[10px] tracking-[0.15em] uppercase text-slate-400 hover:text-[#00ff88] transition-colors"
-            >
-              {s.label}
+        <div style={{ display: "flex", gap: 28 }}>
+          {links.map(l => (
+            <a key={l.href} href={l.href} style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#6b6b6b", textDecoration: "none" }}
+               onMouseEnter={e => (e.currentTarget.style.color = "#1a1a1a")}
+               onMouseLeave={e => (e.currentTarget.style.color = "#6b6b6b")}>
+              {l.label}
             </a>
           ))}
         </div>
